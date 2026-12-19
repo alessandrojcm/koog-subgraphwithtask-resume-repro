@@ -19,7 +19,7 @@ import ai.koog.agents.core.tools.annotations.LLMDescription
 import ai.koog.agents.ext.agent.subgraphWithTask
 import ai.koog.agents.features.persistence.jdbc.PostgresJdbcPersistenceStorageProvider
 import ai.koog.agents.longtermmemory.feature.LongTermMemory
-import ai.koog.agents.longtermmemory.retrieval.SimilaritySearchStrategy
+import ai.koog.agents.longtermmemory.retrieval.search.SimilaritySearchStrategy
 import ai.koog.agents.longtermmemory.retrieval.augmentation.UserPromptAugmenter
 import ai.koog.agents.snapshot.feature.Persistence
 import ai.koog.agents.snapshot.feature.RollbackToolRegistry
@@ -29,7 +29,7 @@ import ai.koog.prompt.executor.model.PromptExecutor
 import ai.koog.prompt.executor.model.StructureFixingParser
 import ai.koog.rag.base.TextDocument
 import ai.koog.rag.base.storage.SearchStorage
-import ai.koog.rag.base.storage.search.SimilaritySearchRequest
+import ai.koog.rag.base.storage.search.SearchRequest
 import jakarta.annotation.PostConstruct
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -82,7 +82,7 @@ class CustomerSupportGraphService(
     private val promptExecutor: PromptExecutor,
     private val chatStorage: ChatHistoryProvider,
     private val dataSource: DataSource,
-    private val knowledgeBase: SearchStorage<TextDocument, SimilaritySearchRequest>
+    private val knowledgeBase: SearchStorage<TextDocument, SearchRequest>
 ) {
 
     private val persistenceStorage = PostgresJdbcPersistenceStorageProvider(dataSource)

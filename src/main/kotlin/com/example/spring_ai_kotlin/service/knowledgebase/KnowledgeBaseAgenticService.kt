@@ -10,13 +10,14 @@ import ai.koog.prompt.executor.clients.openai.OpenAIModels
 import ai.koog.prompt.executor.model.PromptExecutor
 import ai.koog.rag.base.TextDocument
 import ai.koog.rag.base.storage.SearchStorage
+import ai.koog.rag.base.storage.search.SearchRequest
 import ai.koog.rag.base.storage.search.SimilaritySearchRequest
 import org.springframework.stereotype.Service
 
 @Service
 class KnowledgeBaseAgenticService(
     private val promptExecutor: PromptExecutor,
-    private val knowledgeBase: SearchStorage<TextDocument, SimilaritySearchRequest>
+    private val knowledgeBase: SearchStorage<TextDocument, SearchRequest>
 ) {
     @Tool
     @LLMDescription("Search the knowledge base for documents relevant to a query. Returns the content of the most relevant documents.")

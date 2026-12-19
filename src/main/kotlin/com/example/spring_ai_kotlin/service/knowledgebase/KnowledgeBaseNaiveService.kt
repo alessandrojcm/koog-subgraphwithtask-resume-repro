@@ -5,20 +5,20 @@ import ai.koog.agents.core.agent.singleRunStrategy
 import ai.koog.agents.core.annotation.ExperimentalAgentsApi
 import ai.koog.agents.core.tools.ToolRegistry
 import ai.koog.agents.longtermmemory.feature.LongTermMemory
-import ai.koog.agents.longtermmemory.retrieval.SimilaritySearchStrategy
+import ai.koog.agents.longtermmemory.retrieval.search.SimilaritySearchStrategy
 import ai.koog.agents.longtermmemory.retrieval.augmentation.UserPromptAugmenter
 import ai.koog.prompt.executor.clients.google.GoogleModels
 import ai.koog.prompt.executor.clients.openai.OpenAIModels
 import ai.koog.prompt.executor.model.PromptExecutor
 import ai.koog.rag.base.TextDocument
 import ai.koog.rag.base.storage.SearchStorage
-import ai.koog.rag.base.storage.search.SimilaritySearchRequest
+import ai.koog.rag.base.storage.search.SearchRequest
 import org.springframework.stereotype.Service
 
 @Service
 class KnowledgeBaseNaiveService(
     private val promptExecutor: PromptExecutor,
-    private val knowledgeBase: SearchStorage<TextDocument, SimilaritySearchRequest>
+    private val knowledgeBase: SearchStorage<TextDocument, SearchRequest>
 ) {
     @OptIn(ExperimentalAgentsApi::class)
     suspend fun createAndRunAgent(userPrompt: String): String {

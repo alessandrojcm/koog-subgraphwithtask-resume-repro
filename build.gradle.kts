@@ -36,11 +36,13 @@ configurations.all {
 extra["springAiVersion"] = "1.1.4"
 
 dependencies {
-	implementation("ai.koog:koog-agents-jvm:0.8.0")
-	implementation("ai.koog:koog-spring-ai-starter-model-chat:0.8.0")
-	implementation("ai.koog:koog-spring-ai-starter-chat-memory:0.8.0")
-	implementation("ai.koog:koog-spring-ai-starter-vector-store:0.8.0")
-	implementation("ai.koog:agents-features-persistence-jdbc:0.8.0")
+	implementation("ai.koog:koog-agents-jvm:1.4.0")
+	implementation("ai.koog:koog-spring-ai-starter-model-chat:1.4.0-beta")
+	implementation("ai.koog:koog-spring-ai-starter-chat-memory:1.4.0-beta")
+	implementation("ai.koog:koog-spring-ai-starter-vector-store:1.4.0-beta")
+	implementation("ai.koog:agents-features-persistence-jdbc:1.4.0")
+	implementation("ai.koog:agents-features-longterm-memory:1.4.0-beta")
+	implementation("ai.koog:prompt-executor-google-client:1.4.0-beta")
 
     // Vector store (REQUIRED for QuestionAnswerAdvisor)
     implementation("org.springframework.ai:spring-ai-advisors-vector-store")
