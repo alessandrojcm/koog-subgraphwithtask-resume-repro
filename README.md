@@ -36,12 +36,9 @@ java.lang.NullPointerException
 	...
 ```
 
-## What changed from the example
+## What changed from the example base example
 
-Each change is a separate commit, so `git log -p` shows them one at a time.
-
-1. The first commit copies the example unchanged from JetBrains/koog@`db0285d`, on the `develop` branch, and adds
-   Koog's license.
+1. The first commit copies the example unchanged from JetBrains/koog@`db0285d`, on the `develop` branch.
 2. The second commit upgrades the example to Koog 1.4.0, with only the changes the upgrade forces:
    - It adds the artifacts that Koog moved out of `koog-agents`.
    - It imports `SimilaritySearchStrategy` from its new package.
@@ -70,8 +67,3 @@ tools = storage.get(originalToolsKey)!! // finalizeTask, line 686
 Checkpoints include the agent's storage. `AIAgentStorageImpl.toSerializedMap` drops any value that the serializer can't
 encode, and it logs nothing when it does. `ToolDescriptor` isn't serializable, so the tool list never reaches the
 checkpoint. A resumed agent's storage has no `all-available-tools` entry, and the `!!` throws.
-
-## License
-
-This repository uses the Apache License 2.0, the same license as Koog. See `LICENSE`. JetBrains wrote the example's
-code, and the three commits above describe the changes.
