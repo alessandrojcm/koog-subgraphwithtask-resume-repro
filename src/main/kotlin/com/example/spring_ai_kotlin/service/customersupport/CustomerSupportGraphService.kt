@@ -156,7 +156,7 @@ class CustomerSupportGraphService(
             }
         }
 
-        return agent.run(userPrompt)
+        return agent.run(userPrompt, sessionId)
     }
 
     // See IntentProcessingFlowchart.mermaid

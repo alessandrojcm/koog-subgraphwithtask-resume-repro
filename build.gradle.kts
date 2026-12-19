@@ -54,6 +54,14 @@ dependencies {
 	implementation("org.springframework.ai:spring-ai-starter-model-openai")
 	implementation("org.springframework.ai:spring-ai-starter-vector-store-pgvector")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
+	// CustomerSupportResumeTest: Koog's mock LLM, and an embedded PostgreSQL for the checkpoints (no Docker).
+	testImplementation("ai.koog:agents-test:1.4.0")
+	testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
+	testImplementation("io.zonky.test:embedded-postgres:2.2.3")
+	testImplementation(platform("io.zonky.test.postgres:embedded-postgres-binaries-bom:17.12.0"))
+	// embedded-postgres bundles binaries for Linux, macOS and Windows on amd64; these add arm64.
+	testRuntimeOnly("io.zonky.test.postgres:embedded-postgres-binaries-darwin-arm64v8")
+	testRuntimeOnly("io.zonky.test.postgres:embedded-postgres-binaries-linux-arm64v8")
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
